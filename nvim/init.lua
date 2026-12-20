@@ -21,18 +21,9 @@ vim.g.mapleader = " "
 -- Plugins
 --
 
-local hooks = function(ev)
-    local name, kind = ev.data.spec.name, ev.data.kindj
-
-    if name == 'fzf-native' and (kind == 'install' or kind == 'update') then
-        vim.system({ 'make' }, { cwd = ev.data.path })
-    end
-end
-vim.api.nvim_create_autocmd('PackChanged', { callback = hooks })
-
 vim.pack.add({
     -- Colorscheme
-    { src = 'https://github.com/vague-theme/vague.nvim' },
+    { src = 'https://github.com/shaunsingh/solarized.nvim' },
     -- Oil
     -- { src = "https://github.com/stevearc/oil.nvim" },
     -- Telescope
@@ -44,6 +35,16 @@ vim.pack.add({
     { src = "https://github.com/mason-org/mason.nvim" },
     { src = "https://github.com/nvim-treesitter/nvim-treesitter" }
 })
+
+local hooks = function(ev)
+    local name, kind = ev.data.spec.name, ev.data.kindj
+
+    if name == 'fzf-native' and (kind == 'install' or kind == 'update') then
+        vim.system({ 'make' }, { cwd = ev.data.path })
+    end
+end
+vim.api.nvim_create_autocmd('PackChanged', { callback = hooks })
+
 
 --
 -- LSP
@@ -82,5 +83,5 @@ vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' 
 
 -- Colorscheme
 
-vim.cmd.colorscheme('vague')
+require('solarized').set()
 vim.cmd(":hi statusline guibg=NONE")
